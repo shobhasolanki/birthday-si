@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useRef } from "react";
+import Confetti from "react-confetti";
 
 export function Finale() {
   const ref = useRef<HTMLDivElement>(null);
@@ -53,6 +54,7 @@ export function Finale() {
       <AnimatePresence>
         {showBlack && (
           <motion.div
+          
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -60,6 +62,14 @@ export function Finale() {
             className="fixed inset-0 z-[55] flex items-center justify-center bg-black px-6 text-center"
             onClick={() => setShowBlack(false)}
           >
+            <Confetti
+  width={window.innerWidth}
+  height={window.innerHeight}
+  numberOfPieces={400}
+  recycle={true}
+  gravity={0.2}
+wind={0.01}
+/>
             <div>
               <motion.h3
                 initial={{ opacity: 0, y: 30, filter: "blur(14px)" }}
